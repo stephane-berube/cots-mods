@@ -1,4 +1,4 @@
-#!/bin/bash -xe
+#!/bin/bash -eu
 
 if [[ $# -lt 1 ]]; then
     echo "Usage: $0 <archiveUrl>"
