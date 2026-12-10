@@ -31,6 +31,14 @@ tar -xf /tmp/jira.tar.gz -C /tmp/jira/
 # Figure out the folder name atlassian gave this release
 new_install_dir=$(find /tmp/jira/* -maxdepth 0 -type d)
 
+# Trust store
+trust_store_dir="/var/atlassian/application-data/jira/upmconfig/truststore"
+mkdir -p "${trust_store_dir}"
+wget --directory-prefix "${trust_store_dir}" https://confluence.atlassian.com/upm/files/1489470540/1489470538/1/1736436578459/atlassian_ca_bundle-v1.tar.gz 
+tar -C "${trust_store_dir}" -xf "${trust_store_dir}/atlassian_ca_bundle-v1.tar.gz"
+rm "${trust_store_dir}/atlassian_ca_bundle-v1.tar.gz"
+sudo chown -R root:root "${trust_store_dir}"
+
 # If we've been given a url, setup server.xml
 if [ -n "${JIRAUrl}" ]; then
     # Comment out the default Connector, and uncomment the reverse-proxied HTTPS one
