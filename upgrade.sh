@@ -47,9 +47,9 @@ patch "${new_install_dir}"/apache-tomcat/webapps/ROOT/WEB-INF/web.xml ./web.xml.
 # Trust store
 trust_store_dir="/var/atlassian/application-data/crowd/upmconfig/truststore"
 mkdir -p "${trust_store_dir}"
-wget --directory-prefix "${trust_store_dir}" https://confluence.atlassian.com/upm/files/1489470540/1489470538/1/1736436578459/atlassian_ca_bundle-v1.tar.gz 
-tar -C "${trust_store_dir}" -xf "${trust_store_dir}/atlassian_ca_bundle-v1.tar.gz"
-rm "${trust_store_dir}/atlassian_ca_bundle-v1.tar.gz"
+wget --directory-prefix "${trust_store_dir}" https://confluence.atlassian.com/upm/files/1489470540/1712980352/1/1767975334909/atlassian_ca_bundle-v2.tar.gz
+tar -C "${trust_store_dir}" -xf "${trust_store_dir}/atlassian_ca_bundle-v2.tar.gz"
+rm "${trust_store_dir}/atlassian_ca_bundle-v2.tar.gz"
 sudo chown -R root:root "${trust_store_dir}"
 
 # If we've been given a url, setup server.xml
